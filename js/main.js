@@ -19,7 +19,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
  e.preventDefault();pt.style.transition='none';pt.classList.remove('out');pt.style.transform='translateY(100%)';void pt.offsetHeight;pt.style.transition='';pt.style.transform='';setTimeout(()=>location.href=a.href,650)});
 // Scroll effects: progress bar, header shadow, gentle parallax
 const pr=document.createElement('div');pr.className='prog';document.body.appendChild(pr);
-document.querySelectorAll('.hero2 .pic img').forEach(el=>el.dataset.par=1);
+
 let tick=false;const onS=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?y/h:0)+')';hd.classList.toggle('scrolled',y>10);
  if(!rm)document.querySelectorAll('[data-par]').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-.06).toFixed(1)+'px) scale(1.1)'});tick=false};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});onS();
@@ -29,7 +29,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target
 // Auto-assign reveal variants: headings fade up, copy slides from the left, images from the right, cards stagger
 document.querySelectorAll('.hero .g>:first-child,.svc .si').forEach(el=>el.classList.add('rv','l'));
 document.querySelectorAll('.hero .g>img,.svc>img,.tri>img,.mosaic>img,.list>.rows').forEach(el=>el.classList.add('rv','r'));
-document.querySelectorAll('.cta,.hero>.wrap>h1,.mega').forEach(el=>el.classList.add('rv','z'));
+document.querySelectorAll('.cta,.hero>.wrap>h1,.mega:not(.heroStage .mega)').forEach(el=>el.classList.add('rv','z'));
 document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
  el.style.transitionDelay=Math.min(sib.indexOf(el),5)*90+'ms';io.observe(el)});
 const show=(f,t,ok)=>{const s=f.querySelector('.msg');s.textContent=t;s.className='msg show note';s.style.borderLeftColor=ok?'#6fdc8c':'#ff7b7b'};
